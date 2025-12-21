@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>API 测试</title>
+</head>
+<body>
+    <h1>API 测试页面</h1>
+    <button onclick="testAPI()">测试 API</button>
+    <div id="result"></div>
+    
+    <script>
+        async function testAPI() {
+            const result = document.getElementById("result");
+            result.innerHTML = "正在测试...";
+            
+            try {
+                const res = await fetch("http://127.0.0.1:8001/api/news");
+                const data = await res.json();
+                result.innerHTML = `<pre>成功！获取到 ${data.length} 条新闻\n${JSON.stringify(data, null, 2)}</pre>`;
+            } catch (err) {
+                result.innerHTML = `<pre style="color:red;">错误：${err.message}</pre>`;
+            }
+        }
+        
+        // 页面加载时自动测试
+        window.onload = testAPI;
+    </script>
+</body>
+</html>
+

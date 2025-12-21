@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Debug Test</title>
+</head>
+<body>
+    <h1>调试测试</h1>
+    <div id="test"></div>
+    <script>
+        const grid = document.getElementById("test");
+        
+        // 测试 API
+        fetch("http://127.0.0.1:8001/api/news")
+            .then(r => {
+                console.log("响应状态:", r.status);
+                return r.json();
+            })
+            .then(data => {
+                console.log("数据:", data);
+                console.log("数据条数:", data.length);
+                
+                if (data.length > 0) {
+                    const first = data[0];
+                    grid.innerHTML = `
+                        <h2>测试成功！</h2>
+                        <p>获取到 ${data.length} 条新闻</p>
+                        <p>第一条：${first.title}</p>
+                        <p>分类：${first.category}</p>
+                        <p>图片URL：${first.image_url}</p>
+                    `;
+                }
+            })
+            .catch(err => {
+                console.error("错误:", err);
+                grid.innerHTML = `<p style="color:red;">错误：${err.message}</p>`;
+            });
+    </script>
+</body>
+</html>
+

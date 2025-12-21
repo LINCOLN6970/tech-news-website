@@ -232,6 +232,18 @@ document.addEventListener("DOMContentLoaded", () => {
       document.getElementById("modalMeta").textContent = 
         `${news.read_minutes} 分钟阅读 · ${formatDate(news.published_at)}`;
       document.getElementById("modalSource").textContent = `来源：${news.source}`;
+      
+      // 添加"阅读原文"按钮
+      const modalReadMore = document.getElementById("modalReadMore");
+      if (modalReadMore) {
+        if (news.url) {
+          modalReadMore.href = news.url;
+          modalReadMore.target = "_blank";
+          modalReadMore.style.display = "inline-block";
+        } else {
+          modalReadMore.style.display = "none";
+        }
+      }
 
       modalLoading.style.display = "none";
       modalContent.style.display = "block";
