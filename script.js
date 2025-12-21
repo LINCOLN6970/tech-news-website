@@ -228,10 +228,25 @@ document.addEventListener("DOMContentLoaded", () => {
       document.getElementById("modalImage").alt = news.title;
       document.getElementById("modalCategory").textContent = news.category;
       document.getElementById("modalTitle").textContent = news.title;
-      document.getElementById("modalSummary").textContent = news.summary;
       document.getElementById("modalMeta").textContent = 
         `${news.read_minutes} 分钟阅读 · ${formatDate(news.published_at)}`;
       document.getElementById("modalSource").textContent = `来源：${news.source}`;
+      
+      // 显示内容：如果有全文就显示全文，否则显示摘要
+      const modalSummary = document.getElementById("modalSummary");
+      const modalContentText = document.getElementById("modalContentText");
+      
+      if (news.content) {
+        // 有全文内容
+        modalSummary.style.display = "none";
+        modalContentText.style.display = "block";
+        modalContentText.textContent = news.content;
+      } else {
+        // 只有摘要
+        modalSummary.style.display = "block";
+        modalSummary.textContent = news.summary;
+        modalContentText.style.display = "none";
+      }
       
       // 添加"阅读原文"按钮
       const modalReadMore = document.getElementById("modalReadMore");

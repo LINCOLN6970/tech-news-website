@@ -12,11 +12,10 @@ class News(Base):
     id = Column(Integer, primary_key=True, index=True)
     title = Column(String, nullable=False)
     summary = Column(Text, nullable=False)
+    content = Column(Text, nullable=True)  # ✅ 新增全文字段
     category = Column(String, nullable=False)
     image_url = Column(String, nullable=False)
     read_minutes = Column(Integer, default=5)
     source = Column(String, default="Tech News")
     published_at = Column(DateTime, default=datetime.utcnow)
-
-    # ✅ 你要的字段
     url = Column(String, nullable=True)

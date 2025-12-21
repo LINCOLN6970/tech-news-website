@@ -1,10 +1,11 @@
-from fastapi import FastAPI, Query, Depends
+from fastapi import FastAPI, Query, Depends, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from typing import List, Optional
 from sqlalchemy.orm import Session
 from .schemas import NewsOut
 from .db import SessionLocal
 from .models import News
+from .crawler import crawl_article
 
 app = FastAPI(title="Tech News API", version="0.1.0")
 
@@ -44,13 +45,25 @@ def fetch_news_from_api():
 def get_news(news_id: int, db: Session = Depends(get_db)):
     news = db.query(News).filter(News.id == news_id).first()
     if not news:
-        from fastapi import HTTPException
         raise HTTPException(status_code=404, detail="News not found")
+    
+    # ✅ 如果没有 content，就调用爬虫
+    if not news.content and news.url:
+        print(f"🕷️  正在爬取文章内容: {news.url}")
+        content = crawl_article(news.url)
+        if content:
+            news.content = content
+            db.commit()
+            db.refresh(news)
+            print(f"✅ 内容已保存，长度: {len(content)} 字符")
+        else:
+            print(f"⚠️  未能获取内容")
     
     return {
         "id": news.id,
         "title": news.title,
         "summary": news.summary,
+        "content": news.content,
         "category": news.category,
         "image_url": news.image_url,
         "read_minutes": news.read_minutes,
