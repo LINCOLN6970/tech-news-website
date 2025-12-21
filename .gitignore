@@ -32,3 +32,8 @@ build/
 .coverage
 htmlcov/
 
+# 数据库文件
+*.db
+*.sqlite
+*.sqlite3
+
