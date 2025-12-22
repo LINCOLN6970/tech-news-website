@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>文章详情 - Tech News</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    /* ✅ 详情页文章样式 */
+    .article-page {
+      max-width: 900px;
+      margin: 80px auto;
+      padding: 20px;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+    }
+    .article-cover {
+      width: 100%;
+      border-radius: 10px;
+      margin-bottom: 20px;
+    }
+    .article-title {
+      font-size: 32px;
+      line-height: 1.3;
+      margin-bottom: 10px;
+    }
+    .article-meta {
+      color: #888;
+      font-size: 14px;
+      margin-bottom: 25px;
+    }
+    .article-body {
+      font-size: 17px;
+      line-height: 1.8;
+      white-space: pre-line;
+    }
+    .back-btn {
+      display: inline-block;
+      margin-bottom: 15px;
+      color: #e60012;
+      text-decoration: none;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="article-page">
+    <a class="back-btn" href="index.html">← 返回新闻首页</a>
+
+    <img id="articleImage" class="article-cover" src="" alt="">
+    <h1 id="articleTitle" class="article-title"></h1>
+    <div id="articleMeta" class="article-meta"></div>
+    <div id="articleBody" class="article-body"></div>
+
+    <a id="articleLink" href="#" target="_blank" style="display:inline-block;margin-top:25px;color:#007bff;">
+      阅读原文 →
+    </a>
+  </div>
+
+  <script src="article.js"></script>
+</body>
+</html>
+

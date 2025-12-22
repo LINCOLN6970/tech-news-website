@@ -122,13 +122,14 @@ document.addEventListener("DOMContentLoaded", () => {
         })
         .join("");
       
-      // 添加点击事件到新闻链接
+      // 添加点击事件到新闻链接 - 跳转到详情页
       grid.querySelectorAll(".news-link").forEach(link => {
         link.addEventListener("click", (e) => {
           e.preventDefault();
           const newsId = parseInt(link.getAttribute("data-id"));
           if (newsId) {
-            showNewsDetail(newsId);
+            // ✅ 跳转到详情页
+            window.location.href = `article.html?id=${newsId}`;
           }
         });
       });
