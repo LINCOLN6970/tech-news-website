@@ -360,3 +360,83 @@ a {
     background: #a00000;
     color: white;
 }
+
+/* =========================
+   Article Page Full Width
+   ========================= */
+
+body {
+  margin: 0;
+  padding: 0;
+  background: #f5f6fa;
+}
+
+/* ✅ 最外层：占满整个页面 */
+.article-page {
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: 30px 8vw;   /* ✅ 左右留白，但仍是全屏感 */
+  box-sizing: border-box;
+  background: #fff;
+  border-radius: 0;
+  box-shadow: none;
+  min-height: 100vh;
+}
+
+/* ✅ 图片横幅全宽 */
+.article-cover {
+  width: 100%;
+  height: 520px;
+  object-fit: cover;
+  border-radius: 0;
+  display: block;
+}
+
+/* ✅ 标题更大更粗 */
+.article-title {
+  font-size: 34px;
+  font-weight: 800;
+  margin: 18px 0 10px;
+  line-height: 1.25;
+}
+
+/* ✅ meta 字体略大 */
+.article-meta {
+  font-size: 16px;
+  color: #666;
+  margin-bottom: 20px;
+}
+
+/* ✅ 正文更大，更舒服 */
+.article-body {
+  font-size: 19px;
+  line-height: 1.9;
+  color: #222;
+}
+
+/* ✅ 返回按钮更像网站的导航 */
+.back-btn {
+  display: inline-block;
+  margin-bottom: 15px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #d60000;
+  text-decoration: none;
+}
+
+/* ✅ "阅读全文"按钮 */
+#articleLink {
+  display: inline-block;
+  margin-top: 25px;
+  padding: 12px 18px;
+  background: #d60000;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+  border-radius: 6px;
+  text-decoration: none;
+}
+#articleLink:hover {
+  opacity: 0.85;
+}
