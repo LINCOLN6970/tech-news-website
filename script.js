@@ -104,32 +104,31 @@ document.addEventListener("DOMContentLoaded", () => {
       grid.innerHTML = items
         .map((n) => {
           return `
-<article class="article-card">
+<div class="news-card" data-id="${n.id}">
   <div class="article-image-container">
     <img src="${escapeHtml(n.image_url)}" alt="${escapeHtml(
             n.title
           )}" class="article-image">
   </div>
   <div class="article-category">${escapeHtml(n.category)}</div>
-  <h2 class="article-title">
-    <a href="#" class="news-link" data-id="${n.id}">${escapeHtml(n.title)}</a>
-  </h2>
+  <h2 class="article-title">${escapeHtml(n.title)}</h2>
   <p class="article-summary">${escapeHtml(n.summary)}</p>
   <div class="article-read-time">${n.read_minutes} 分钟阅读 · ${formatDate(
             n.published_at
           )}</div>
-</article>`;
+</div>`;
         })
         .join("");
       
-      // 添加点击事件到新闻链接 - 跳转到详情页
-      grid.querySelectorAll(".news-link").forEach(link => {
-        link.addEventListener("click", (e) => {
-          e.preventDefault();
-          const newsId = parseInt(link.getAttribute("data-id"));
-          if (newsId) {
-            // ✅ 跳转到详情页
-            window.location.href = `article.html?id=${newsId}`;
+      // ✅ 让整张卡片都可以点击跳转
+      grid.querySelectorAll(".news-card").forEach((card) => {
+        card.addEventListener("click", (e) => {
+          // ✅ 如果点的是按钮/链接，就不要抢点击（比如"阅读原文"）
+          if (e.target.closest("a, button")) return;
+
+          const id = card.dataset.id;
+          if (id) {
+            window.location.href = `article.html?id=${id}`;
           }
         });
       });
